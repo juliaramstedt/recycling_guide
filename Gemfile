@@ -20,6 +20,8 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 # Swedish translations for dates, numbers and error messages [https://github.com/svenfuchs/rails-i18n]
 gem "rails-i18n", "~> 8.0"
+# Identify packaging in photos with Claude [https://github.com/anthropics/anthropic-sdk-ruby]
+gem "anthropic", "~> 2.25"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"

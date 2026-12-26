@@ -1,0 +1,21 @@
+# The right answer for each photo in photo_test/photos.
+#
+# List every place the parts should go, in any order. Only count parts that are
+# visible in the photo. Two metal parts still count as one "metal".
+#
+#   paper            Pappersförpackningar
+#   plastic          Plastförpackningar
+#   metal            Metallförpackningar
+#   clear_glass      Ofärgade glasförpackningar
+#   colored_glass    Färgade glasförpackningar
+#   residual         Restavfall
+#   deposit          Pant
+#   hazardous        Farligt avfall
+#   not_packaging    Inte en förpackning
+#   unknown          The app should ask for another photo
+#
+# Examples:
+#
+#   syltburk.jpg: [ clear_glass, metal ]
+#   mjolkpaket.heic: [ paper, plastic ]
+#   lask.jpg: [ deposit ]
