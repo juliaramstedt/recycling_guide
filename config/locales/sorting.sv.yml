@@ -1,0 +1,37 @@
+sv:
+  sorting:
+    whole_item: "Hela förpackningen"
+    fractions:
+      paper:
+        title: "Pappersförpackningar"
+        tip: "Töm, platta till och vik ihop. En plastkork kan du ta av och sortera som plastförpackning, så blir även den återvunnen."
+      plastic:
+        title: "Plastförpackningar"
+        tip: "Töm förpackningen. Du behöver inte diska eller skölja den."
+      metal:
+        title: "Metallförpackningar"
+        tip: "Töm förpackningen. Böj in vassa lock på konservburkar."
+      clear_glass:
+        title: "Ofärgade glasförpackningar"
+        tip: "Töm förpackningen. Ta av lock och korkar och sortera dem efter material."
+      colored_glass:
+        title: "Färgade glasförpackningar"
+        tip: "Töm förpackningen. Ta av lock och korkar och sortera dem efter material."
+      residual:
+        title: "Restavfall"
+        tip: "Lägg den här delen i påsen för restavfall."
+      deposit:
+        title: "Pant"
+        tip: "Lämna den i en pantautomat. De flesta livsmedelsbutiker har en."
+      hazardous:
+        title: "Farligt avfall"
+        tip: "Lämna den på en återvinningscentral eller miljöstation. Släng den inte i soporna och häll inte ut innehållet i avloppet."
+      not_packaging:
+        title: "Inte en förpackning"
+        tip: "Det här ska inte sorteras som förpackning. Sök på Sopor.nu eller fråga din kommun hur du sorterar det."
+      unknown:
+        title: "Osäkert material"
+        tip: "Titta efter en sorteringssymbol på förpackningen och ta en bild på den."
+    warnings:
+      chemical: "Gäller bara om förpackningen är helt tom och torr. Finns det rester av till exempel färg, lim eller lösningsmedel är den farligt avfall."
+      aerosol: "Gäller bara om burken är helt pys-tom. Annars är den farligt avfall, eftersom den kan börja brinna eller explodera."
