@@ -19,3 +19,10 @@
 #   syltburk.jpg: [ clear_glass, metal ]
 #   mjolkpaket.heic: [ paper, plastic ]
 #   lask.jpg: [ deposit ]
+
+IMG_5133.HEIC: [ plastic ]
+IMG_5134.HEIC: [ plastic ]
+IMG_5135.HEIC: [ not_packaging ]
+IMG_5136.HEIC: [ not_packaging ]
+IMG_5137.HEIC: [ colored_glass, metal ]
+IMG_5138.HEIC: [ paper ]
