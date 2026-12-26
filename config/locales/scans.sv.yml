@@ -1,0 +1,18 @@
+sv:
+  scans:
+    title: "Hur sorterar jag?"
+    intro: "Ta en bild på en förpackning så får du veta hur den ska sorteras."
+    take_photo: "Ta en bild"
+    take_another: "Ta en ny bild"
+    submit: "Skicka bilden"
+    loading: "Tittar på bilden…"
+    note: "Obs!"
+    may_be_wrong: "Svaret kan vara fel, och det kan finnas lokala regler. Fråga din kommun om du är osäker."
+    privacy: "Vi sparar inte din bild. Den skickas till AI-tjänsten Claude från Anthropic, som kan spara den i upp till 30 dagar."
+    errors:
+      no_photo: "Ingen bild kom med. Försök igen."
+      too_large: "Bilden är för stor. Försök med en mindre bild."
+      unreadable: "Det gick inte att tolka bilden. Försök igen med bra ljus och hela förpackningen i bild."
+      unavailable: "Tjänsten svarar inte just nu. Försök igen om en stund."
+      too_many: "Du har tagit många bilder på kort tid. Försök igen om en timme."
+      offline: "Det gick inte att skicka bilden. Kontrollera att du är uppkopplad och försök igen."

@@ -1,0 +1,17 @@
+<section class="mb-6">
+  <% if guide.warning %>
+    <p class="mb-4 rounded-xl bg-amber-100 p-4 text-amber-950"><strong><%= t("scans.note") %></strong> <%= guide.warning %></p>
+  <% end %>
+
+  <ul class="space-y-4">
+    <% guide.steps.each do |step| %>
+      <li class="rounded-xl border p-4 <%= step.fraction == :hazardous ? "border-red-300 bg-red-50" : "border-gray-300" %>">
+        <p class="text-gray-600"><%= step.part || t("sorting.whole_item") %></p>
+        <h2 class="text-xl font-bold"><%= step.title %></h2>
+        <p class="mt-1"><%= step.tip %></p>
+      </li>
+    <% end %>
+  </ul>
+
+  <p class="mt-4 text-sm text-gray-600"><%= t("scans.may_be_wrong") %></p>
+</section>

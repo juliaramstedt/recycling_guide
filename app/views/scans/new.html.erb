@@ -1,0 +1,31 @@
+<div data-controller="scan"
+     data-action="turbo:submit-start->scan#hideOffline turbo:fetch-request-error->scan#showOffline">
+  <h1 class="text-3xl font-bold"><%= t("scans.title") %></h1>
+  <p class="mt-2 text-gray-600"><%= t("scans.intro") %></p>
+
+  <p data-scan-target="offline" role="alert" hidden class="mt-6 rounded-xl bg-red-50 p-4 text-red-900"><%= t("scans.errors.offline") %></p>
+
+  <div aria-live="polite">
+    <%= turbo_frame_tag "scan", class: "group mt-6 block" do %>
+      <p class="hidden animate-pulse py-12 text-center text-lg group-aria-busy:block"><%= t("scans.loading") %></p>
+
+      <div class="group-aria-busy:hidden">
+        <% if @error %>
+          <p role="alert" class="mb-6 rounded-xl bg-red-50 p-4 text-red-900"><%= @error %></p>
+        <% end %>
+
+        <%= render "result", guide: @guide if @guide %>
+
+        <%= form_with url: scan_path, multipart: true do |form| %>
+          <label class="block cursor-pointer rounded-xl bg-green-700 px-6 py-4 text-center text-lg font-semibold text-white hover:bg-green-800 has-focus-visible:outline-4 has-focus-visible:outline-offset-2 has-focus-visible:outline-green-700">
+            <%= @guide || @error ? t("scans.take_another") : t("scans.take_photo") %>
+            <%= form.file_field :photo, accept: "image/*", capture: "environment", required: true, class: "sr-only", data: { action: "scan#submit" } %>
+          </label>
+          <noscript><%= form.submit t("scans.submit"), class: "mt-4 w-full rounded-xl border p-3" %></noscript>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <p class="mt-8 text-sm text-gray-600"><%= t("scans.privacy") %></p>
+</div>

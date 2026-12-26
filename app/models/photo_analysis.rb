@@ -1,5 +1,8 @@
 require "image_processing/vips"
 
+# Photos come from strangers, so only allow image formats that are safe to open.
+Vips.block_untrusted(true)
+
 # Asks Claude what's in a photo and returns it as a Packaging. It only identifies
 # the item. How to sort it is decided by SortingGuide.
 class PhotoAnalysis
@@ -71,8 +74,10 @@ class PhotoAnalysis
   end
 
   def self.client
+    options = { timeout: 45, max_retries: 1 } # someone is waiting for the answer
     key = Rails.application.credentials.dig(:anthropic, :api_key)
-    key ? Anthropic::Client.new(api_key: key) : Anthropic::Client.new
+    options[:api_key] = key if key
+    Anthropic::Client.new(**options)
   end
 
   def packaging

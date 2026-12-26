@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
   <head>
-    <title><%= content_for(:title) || "Recycling Guide" %></title>
+    <title><%= content_for(:title) || t("scans.title") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Recycling Guide">
@@ -24,7 +24,7 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <main class="mx-auto max-w-md px-5 py-10">
       <%= yield %>
     </main>
   </body>

@@ -1,30 +1,8 @@
 require "test_helper"
+require "test_helpers/fake_claude"
 
 class PhotoAnalysisTest < ActiveSupport::TestCase
-  JAR = {
-    is_packaging: true,
-    parts: [ { name: "Burk", material: "clear_glass" }, { name: "Lock", material: "metal" } ],
-    contents: "ordinary", emptied: "cannot_tell", deposit: false, hazard_symbols: []
-  }.freeze
-
-  # Stands in for the API and remembers what was sent to it.
-  class FakeClient
-    attr_reader :sent
-
-    Block = Data.define(:type, :text)
-    Message = Data.define(:stop_reason, :content, :usage)
-
-    def initialize(text, stop_reason: :end_turn)
-      @message = Message.new(stop_reason: stop_reason, content: [ Block.new(type: :text, text: text) ], usage: nil)
-    end
-
-    def messages = self
-
-    def create(**params)
-      @sent = params
-      @message
-    end
-  end
+  JAR = FakeClaude::JAR
 
   setup do
     @photo = Tempfile.new([ "photo", ".png" ])
@@ -48,7 +26,7 @@ class PhotoAnalysisTest < ActiveSupport::TestCase
   end
 
   test "sends a smaller JPEG and asks for Swedish names" do
-    client = FakeClient.new(JAR.to_json)
+    client = FakeClaude.new(JAR.to_json)
     PhotoAnalysis.new(@photo.path, client: client).packaging
     image, text = client.sent[:messages].first[:content]
 
@@ -70,23 +48,23 @@ class PhotoAnalysisTest < ActiveSupport::TestCase
 
   test "an answer that was cut off or refused is an error" do
     %i[ refusal max_tokens schema_enforcement_failed ].each do |stop_reason|
-      client = FakeClient.new(JAR.to_json, stop_reason: stop_reason)
+      client = FakeClaude.new(JAR.to_json, stop_reason: stop_reason)
       assert_raises(PhotoAnalysis::Error) { PhotoAnalysis.new(@photo.path, client: client).packaging }
     end
 
-    assert_raises(PhotoAnalysis::Error) { PhotoAnalysis.new(@photo.path, client: FakeClient.new("{")).packaging }
+    assert_raises(PhotoAnalysis::Error) { PhotoAnalysis.new(@photo.path, client: FakeClaude.new("{")).packaging }
   end
 
   test "a file that isn't a photo is an error" do
     Tempfile.create([ "text", ".jpg" ]) do |file|
       file.write("hello")
       file.flush
-      assert_raises(PhotoAnalysis::Error) { PhotoAnalysis.new(file.path, client: FakeClient.new(JAR.to_json)).packaging }
+      assert_raises(PhotoAnalysis::Error) { PhotoAnalysis.new(file.path, client: FakeClaude.new(JAR.to_json)).packaging }
     end
   end
 
   private
     def analyze(answer)
-      PhotoAnalysis.new(@photo.path, client: FakeClient.new(answer.to_json))
+      PhotoAnalysis.new(@photo.path, client: FakeClaude.new(answer.to_json))
     end
 end
